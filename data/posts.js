@@ -70,5 +70,20 @@ const posts = {
       title: "SQL 5 කොටස - 26 Feb 2026",
       excerpt: "අපිට පුළුවන් එක insert query එකෙන් rows කිහිපයකට data insert කරන්න..."
     }
+  },
+
+  6: {
+    image: "https://res.cloudinary.com/dy07nxsrf/image/upload/v1798270761/Gemini_Generated_Image_8f02a83045049228_jvpkam.jpg",
+    file: "posts/mysql-part-6.html",
+
+    en: {
+      title: "SQL Part 6 - 27 Dec 2026",
+      excerpt: "We can change the data type even after the table has been created, if needed..."
+    },
+
+    si: {
+      title: "SQL 6 කොටස - 27 Dec 2026",
+      excerpt: "data type එක අපිට table එක හදල ඉවර උනාට පස්සේ ඕනි නම් change කරන්න පුළුවන්..."
+    }
   }
 };
