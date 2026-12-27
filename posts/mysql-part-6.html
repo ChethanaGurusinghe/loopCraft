@@ -1,414 +1,565 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>MySQL Part 5</title>
-        <link rel="stylesheet" href="../css/style.css">
-    </head>
-    <body>
 
-        <header class="topbar">
-            <div class="brand">
-                <img src="../assets/logo.png" class="logo" />
-                <span class="brand-name">LoopCraft</span>
-            </div>
-        </header>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MySQL Part 6</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
 
-        <main class="container">
-            <a href="../blog.html" class="card-btn back-btn">⬅ View All
-                Blogs</a>
+<body>
 
-            <div class="post-content lang-si">
-                <h1 id="title"><u>MySQL 6 කොටස</u></h1>
+    <header class="topbar">
+        <div class="brand">
+            <img src="../assets/logo.png" class="logo" />
+            <span class="brand-name">LoopCraft</span>
+        </div>
+    </header>
 
-                <p>
-                    මේ blog එක ලියන එකෙන් මගේ purpose එක වෙන්නේ MySql use කරලා
-                    database
-                    එකක් හදාගන්නේ කොහොමද කියන එක ගැන share කරන එක. ඉතින් ඔයා
-                    programming
-                    side එකට enter වෙලා mySQL ගැන දැනගන්න කැමති කෙනෙක් නම් ඔයාට
-                    මේ article
-                    එක ගොඩක් වැදගත් වේවි.
-                </p>
+    <main class="container">
+        <a href="../blog.html" class="card-btn back-btn">⬅ View All
+            Blogs</a>
 
-                <div class="previous-box">
-                    <h3>📚 From Previous Blog</h3>
+        <div class="post-content lang-si">
+            <h1 id="title"><u>MySQL 6 කොටස</u></h1>
 
-                    <p>
-                        Data insert කරන ක්‍රම ගැන,Table/database delete කරන
-                        විදිය,<br>
-                        Columns add කරන විදිය & rename කරන විදිය ,<br>
-                        Columns delete කරන විදිය ගැන අපි කතා කලා<br>MySQL
-                        Part V කියෙව්වේ නැත්නම් ඒකත් කියවලම එන්න.<br />
-                        <a href="mysql-part-5.html" class="prev-link">
-                            👉 Read MySQL Part V
-                        </a>
-                    </p>
+            <p>
+                මේ blog එක ලියන එකෙන් මගේ purpose එක වෙන්නේ MySql use කරලා
+                database
+                එකක් හදාගන්නේ කොහොමද කියන එක ගැන share කරන එක. ඉතින් ඔයා
+                programming
+                side එකට enter වෙලා mySQL ගැන දැනගන්න කැමති කෙනෙක් නම් ඔයාට
+                මේ article
+                එක ගොඩක් වැදගත් වේවි.
+            </p>
 
-                    <p>
-                        අපි යමු අද Part එකට…<br />
-                        Table columns වල data types change කරන විදිය,<br>
-                        Table name rename කරන විදිය & Constraints ගැනගැන කතා
-                        කරමු.
-                    </p>
-                </div>
-                
-
-                <p id="header1"><b>Change Data type of the table column</b></p>
+            <div class="previous-box">
+                <h3>📚 From Previous Blog</h3>
 
                 <p>
-                    table  එකක් හදන වෙලාවේ අපි columns වලට අදාලව data type එකක් දෙනවා 
-                    කියලා ඔයාලට මතක ඇතිනේ. අන්න ඒ දුන්න data type එක අපිට table එක හදල 
-                    ඉවර උනාට පස්සේ ඕනි නම් change කරන්න පුළුවන්.
+                    Data insert කරන ක්‍රම ගැන,Table/database delete කරන
+                    විදිය,<br>
+                    Columns add කරන විදිය & rename කරන විදිය ,<br>
+                    Columns delete කරන විදිය ගැන අපි කතා කලා<br>MySQL
+                    Part V කියෙව්වේ නැත්නම් ඒකත් කියවලම එන්න.<br />
+                    <a href="mysql-part-5.html" class="prev-link">
+                        👉 Read MySQL Part V
+                    </a>
                 </p>
 
                 <p>
-                    හැබැයි එහෙම කරනකොට හැම විදියම valid වෙන්නේ නැහැ. valid වෙන්නේ මේ  දෙක විතරයි.
+                    අපි යමු අද Part එකට…<br />
+                    Table columns වල data types change කරන විදිය,<br>
+                    Table name rename කරන විදිය & Constraints ගැනගැන කතා
+                    කරමු.
                 </p>
-                
-                <img class="post-img"
-                    src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1798272857/Ss53_pcjzty.png"
-                    alt>
-                
-                <p>
-                    ඒ කියන්නේ table එක හදනකොට data type එක දුන්නේ int නම් ඒක float වගේ data type එකකට change කරන්න පුළුවන්. සංඛාත්මක අගයක් සහිත values වලට දාන data types change කරනකොට අලුත් data type එකත් සංඛාත්මක data type එකක්ම වෙන්න ඕනි.
-                </p>
-                
-                
-                <p>
-                    හරි, Table එකකට කරන්න පුළුවන් changes ගොඩක් අද අපි කතා
-                    කලා.🤗
-                </p>
-
-                <div class="summary-box">
-                    <h3>📌 Summary</h3>
-                    <p>
-                        අද අපි කතා කලේ,<br>
-                        Data insert කරන ක්‍රම ගැන,Table/database delete කරන
-                        විදිය,<br>
-                        Columns add කරන විදිය & rename කරන විදිය ,<br>
-                        Columns delete කරන විදිය ගැන
-                    </p>
-                </div>
-
-                <div class="next-box">
-                    <h3>⏭️ Coming Up Next</h3>
-                    <p>
-                        Next Part එකෙන්,<br>
-                        Table columns වල data types change කරන විදිය,<br>
-                        Table name rename කරන විදිය & Constraints ගැනගැන කතා
-                        කරමු.<br>
-                        <i>Read next > MySQL Part 6</i>
-                    </p>
-
-                    <hr>
-                </div>
-
-                <center><p><h3>Thanks for tuning in. Until next time, stay
-                            tech-savvy!</h3></p></center>
-
             </div>
 
-            <div class="post-content lang-en">
-                <h1 id="title"><u>MySQL Part 5</u></h1>
 
-                <p>
-                    My purpose in writing this blog is to share how to create a
-                    database using MySQL. So if you are interested in getting
-                    into the programming side and want to learn about MySQL,
-                    this article will be very important for you.
-                </p>
+            <p id="header1"><b>Change Data type of the table column</b></p>
 
-                <div class="previous-box">
-                    <h3>📚 From Previous Blog</h3>
+            <p>
+                table එකක් හදන වෙලාවේ අපි columns වලට අදාලව data type එකක් දෙනවා
+                කියලා ඔයාලට මතක ඇතිනේ. අන්න ඒ දුන්න data type එක අපිට table එක හදල
+                ඉවර උනාට පස්සේ ඕනි නම් change කරන්න පුළුවන්.
+            </p>
 
-                    <p>
-                        We talked about how to create a database,<br>
-                        how to insert data, how to retrieve data,<br>
-                        data types<br>MySQL
-                        If you haven't read Part IV, please read that too.<br />
-                        <a href="mysql-part-4.html" class="prev-link">
-                            👉 Read MySQL Part IV
-                        </a>
-                    </p>
+            <p>
+                හැබැයි එහෙම කරනකොට හැම විදියම valid වෙන්නේ නැහැ. valid වෙන්නේ මේ දෙක විතරයි.
+            </p>
 
-                    <p>
-                        Let's go to today's part...<br />
-                        Let's talk about other ways to insert data,
-                        how to drop tables and databases,<br>
-                        how to rename columns, and how to add.
-                    </p>
-                </div>
+            <img class="post-img" src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1798272857/Ss53_pcjzty.png"
+                alt>
 
-                <p>
-                    You may remember that in Part 4, we learned the data insert
-                    part as the 6th query. That is only one way to insert data.
-                    Apart from the method taught in the previous part, there are
-                    two other ways to write the Insert query
-                    .<br>
+            <p>
+                ඒ කියන්නේ table එක හදනකොට data type එක දුන්නේ int නම් ඒක float වගේ data type එකකට change කරන්න පුළුවන්.
+                සංඛාත්මක අගයක් සහිත values වලට දාන data types change කරනකොට අලුත් data type එකත් සංඛාත්මක data type
+                එකක්ම වෙන්න ඕනි.<br>
+                String values සහිත data types change කරනකොට string data type වලට විතරයි change කරන්න පුළුවන්.
+            </p>
 
-                    In the previous part (MySQL Part 4), we inserted only one
-                    row at a time. But we can insert data into multiple rows
-                    with one insert query..all we have to do is write the query
-                    by separating the rows with commas(,) in the same query we
-                    wrote earlier...
-                </p>
+            <p>
+                Example එකක් විදියට මෙහෙම හිතන්නකෝ...<br>
+                Name කියන column එකට අපි varchar කියන data type එක දීලා table එක create කරනවා.
+                data type එක change කරන්න ඕනි කියලා name එකේ data type එක int වලට change කරන්න අපිට බැහැ.
+                (Text නැත්නම් Char වගේ data type එකකට change කරන්න පුළුවන්)
+            </p>
 
-                <p id="header1">
-                    INSERT INTO &lt;table name&gt; VALUES (value1, value2,
-                    value3,...), (value1, value2, value3,...), (value1, value2,
-                    value3,...);
-                </p>
+            <p>
+                මේක කරන්න ALTER TABLE කියන command එක use කරනවා.
+                Syntax එක මෙහෙමයි...
 
-                <p>
-                    Eg :- INSERT INTO user VALUES
-                    ("U003","John",0123968745),("U004","Doe",0719875432),("U005","Jane",0916895742);
-                </p>
+            <p id="header1">
+                ALTER TABLE &lt;table name&gt; MODIFY COLUMN &lt;column name&gt; &lt;new data type&gt; &lt;(number of
+                characters)&gt;;
+            </p>
+            <p>
+                Eg :- ALTER TABLE Employee MODIFY COLUMN name CHAR(30);
+            </p>
+            </p>
 
+            <p>
+                name හි කලින් තිබුන VARCHAR data type එක CHAR වලට change වෙනවා.
+                Modify වෙන table එකේ name එක මොකක්ද? , modify වෙන column name එක මොකක්ද,
+                අලුත් data type එක සහ characters ගණන තමයි උඩ quary එකෙන් කියවෙන්නේ.
+            </p>
+
+            <img class="post-img" src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1798284353/Ss54_kggaqy.png"
+                alt><br> මේකේ name එකේ දැනට තියන data type එක තමයි VARCHAR.. මම ඒක CHAR widiyata වෙනස් කරනවා.
+
+            <p>
                 <img class="post-img"
-                    src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1772086183/Ss44_vxw1or.jpg"
-                    alt>
+                    src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1798284516/Ss55_bcgfgt.png" alt><br> ඔයාලට
+                පේනවා ඇති name එකේ data type එක වෙනස් උන විදිය.මේ වගේ අපිට පුළුවන් table එකක් හැදුවට පස්සේ උනත් data
+                type එක change කරගන්න...(validations මතක තියාගන්න.😜)
+            </p>
 
-                <p>
-                    Okay, now you can insert data into multiple rows at once.
-                    But there is a small problem when you do this. Suppose there
-                    is a user named Nimal. He does not have a contact_no. Okay,
-                    the data in the column named contact_no for Nimal should be
-                    empty. Let's insert the data as we did before and see if we
-                    can do that. Since there is no contact_no, we write the
-                    query without providing that data.
-                </p>
+            <p id="header1"><b>Rename Table Name</b></p>
 
-                <p>
-                    <center>INSERT INTO user VALUES ("U006","Nimal");</center>
-                </p>
+            <p>
+                Column එකක් rename කලා වගේම table එකකුත් rename කරන්න පුළුවන්.
+            </p>
 
-                <p>
-                    See what happens....
-                </p>
+            <p>
+                මේක කරන්න ALTER TABLE කියන command එක use කරනවා.
+                Syntax එක මෙහෙමයි...
 
+            <p id="header1">
+                ALTER TABLE &lt;old table name&gt; RENAME TO &lt;new table name&gt;;
+            </p>
+            <p>
+                Eg :- ALTER TABLE Employee RENAME Employee_info;
+            </p>
+
+            <p>
+                Employee කියන table එක Employee_info කියන නමට rename වෙනවා.
+                Rename වෙන table එකේ old name එක මොකක්ද? , new name එක මොකක්ද කියන එක තමයි උඩ quary එකෙන් කියවෙන්නේ.
+            </p>
+
+            <p>
                 <img class="post-img"
-                    src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1772086830/Ss45_jmjbpt.jpg"
-                    alt>
+                    src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1798285120/Ss56_hgaprk.png" alt><br>
+                මේ quary එක execute කරාට පස්සේ එන්නේ මේ වගේ feedback එකක්. දැන් අපි බලන්න ඕන ඇත්තටම table එක rename
+                වෙලාද කියලා..<br>
+                එහෙම බලන්න නම් අපිට ඕනි වෙන quary එක මොකක්ද? 🤔
+                Database එකේ තියන tables මොනවද කියල බැලුවනම් හරි නේද?<br>
+                ඒකට command එක අපි කලින් ඉගෙන ගත්තා මතක ඇති නේ..<b>SHOW TABLES;</b>quary එක execute කලාට පස්සේ අපිට
+                බලාගන්න පුළුවන් අපේ වැඩේ හරියටම වෙලාද කියලා.
 
-                <p>
-                    An error message has come up saying that the row we inserted
-                    does not match the number of columns in the table. Okay, so
-                    we inserted one less data...<br>
-                    In times like these (if we don't know the data for all the
-                    columns in the table), we need to specify which columns we
-                    are inserting data into. That is, we need to clearly state
-                    which columns in the table we are inserting data into.
-                </p>
+            </p>
 
-                <center>
-                    <p>
-                        INSERT INTO user (user_id, name) VALUES
-                        ("U006","Nimal");
-                    </p>
-                </center>
+            <img class="post-img" src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1798285619/Ss57_mgb0nv.png"
+                alt><br> මේකෙන් පේනවා ඇති Employee කියන table එක Employee_info කියන නමට rename උන බව.😎
 
+            <p id="header1"><b>Add new Column</b></p>
+
+            <p>
+                අපි කලින් column එකක් add කරන හැටි ගැන කතා කලා. ඒ විදියට column එකක් add කලාම table එකේ අන්තිමට තමයි
+                default ම ඒ column එක add වෙන්නේ.
+                Table එකේ අපිට ඕනි තැනට column එකක් add කරන්න උනොත්?😶 <br>
+                ඒකට solution එකක් තමයි දැන් කියන්නේ....
+            </p>
+
+            <p>
+                <u><strong>ඔයා column එක add කරන්නේ table එකේ මුලටම නම්,</strong></u>
+            </p>
+
+            <p>
+                ALTER TABLE &lt;table name&gt; ADD COLUMN &lt;column name&gt; &lt;data type&gt; &lt;(number of
+                characters)&gt; <b>FIRST</b>;
+            </p>
+            <p>
+                Eg :- ALTER TABLE Employee_info ADD COLUMN city INT(30) FIRST;
+            </p>
+
+            <p>
+                මම හිතනවා දැන් ඔයාලට quary එක බැලුවම එකෙන් අදහස් කරන දේ තේරුම් ගන්න පුළුවන් ඇති කියලා.. මොකද මේ
+                හැමතැනම
+                use වෙන්නේ simple english...<br>
+                මේකෙන් කියවෙන්නේ Column name එක city වෙන, data type එක VARCHAR වෙන, characters ගණන 30ක් වෙන column
+                එකක්
+                employee_info කියන table එකේ පලවෙනි column එක විදියට add කරන්න කියන එකයි. ඒකට අපි FIRST කියන
+                key\word එක
+                use කරනවා.
+            </p>
+            <p>
                 <img class="post-img"
-                    src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1772087384/Ss46_kukmhp.jpg"
-                    alt>
+                    src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1798286818/Ss58_zo8uph.png" alt><br>දැන්
+                අපි
+                output එක මොනවගේද කියල බලමු...ඒකට අපිට DESCRIBE employee_info; එහෙමත් නැත්නම් මේකේ short form එක use
+                කරන්න පුළුවන්.
+            </p>
 
-                <p>
-                    This query is saying to insert U006, Nimal
-                    values ​​into the user_id and name columns of the user
-                    table.. Since no data was inserted into contact_no, it is
-                    null
-                    ..
-                </p>
-
-                <p>
-                    Okay, now you can create a db, create tables in it and store
-                    data. Imagine if you want to delete a table you created?
-                    There is a separate query for that...
-                </p>
-
-                <p id="header1">
-                    (08.) DROP TABLE &lt;table name&gt;;
-                </p>
-
-                <p>Eg :- DROP TABLE user;</p>
-                <p>This query will delete the table along with the data in the
-                    table you created.
-                    Now if you run the SHOW TABLES query, you will get an output
-                    like this.
-                    (SHOW TABLES; - You can see what tables are in the database)
-                </p>
-
+            <p>
                 <img class="post-img"
-                    src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1772088468/Ss47_nghvof.jpg"
-                    alt>
+                    src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1798287039/Ss59_odfn29.png" alt><br>
+                මේකෙන්
+                පේනවා ඇති city කියන column එක employee_info table එකේ පලවෙනි column එක විදියට add උන බව.😎
 
-                <p>
-                    In this case, it says empty set because I only created the
-                    user table in the database...deleting the user table means
-                    that there are no tables in the database. If there were
-                    other tables, they would be shown at this time.
-                </p>
 
-                <p>
-                    You can delete the database just as you deleted the table...
-                </p>
+            <p>
+                <u><b>Column එකක් table එකේ මුලටත් නැතුව අගටත් නැතුව ඔයාට ඕන තැනට add කරගන්න ඕනි නම්,</b></u>
+            </p>
 
-                <p id="header1">
-                    (09.) DROP DATABASE &lt;database name&gt;;
-                </p>
+            <p>
+                ALTER TABLE &lt;table name&gt; ADD COLUMN &lt;column name&gt; &lt;data type&gt; &lt;(number of
+                characters)&gt; <b>BEFORE</b> &lt;existing column name&gt;;
+            </p>
 
-                <p>
-                    Eg :- DROP DATABASE user_management_system;
-                </p>
+            <p>
+                ALTER TABLE &lt;table name&gt; ADD COLUMN &lt;column name&gt; &lt;data type&gt; &lt;
+                (number of characters)&gt; <b>AFTER</b> &lt;existing column name&gt;;
 
-                <p>Now we can check if the database we deleted was actually
-                    deleted by using SHOW DATABASES...</p>
-
+            </p>
+            <p>
+                Eg :- ALTER TABLE Employee_info ADD COLUMN email DECIMAL(10,2) BEFORE salary;
+                Eg :- ALTER TABLE Employee_info ADD COLUMN country DECIMAL(10,2) AFTER name;
+            </p>
+            ඔයාට පේනවා ඇති මේකේ BEFORE & AFTER කියලා keywords දෙකක් use වෙලා තියනවා. එකෙන් කියන්නේ අපිට අලුතෙන් add
+            කරන්න ඕන column එක add වෙන්න ඕනි තැන ගැන දැනට table එකේ තියන columns use කරලා විස්තර කරනවා.<br>
+            මම Example දෙකෙන් එකක් explain කරන්නම්.. employee_info table එකේ දැනට columns 4ක් තියනවා. city, emp_id,
+            name
+            & emp_salary..
+            Example එකේ country කියන new column එක name එකට පස්සේ add කරලා තියනවා.
+            <p>
                 <img class="post-img"
-                    src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1772089039/Ss48_jqwypt.jpg"
-                    alt>
+                    src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1798287881/Ss60_wbwq6v.png" alt><br>
+                ඔයාලට පේනවා ඇති country එක name එකට පස්සේ add වෙලා තියනවා.
+            </p>
 
-                <p>
-                    Once we have a table, we can make many changes to that
-                    table. Imagine that you have created a table called
-                    Employee. The columns are emp_id , name , emp_salary....
-                </p>
-
+            <p>
+                මම දැන් වෙනකන් කියල දුන්න commands බැලුවම ඔයාලට තේරෙනවා ඇති database එකත් එක්ක අපි ගණුදෙණු කරනවා
+                කියල
+                කියන්නේ database එකක් create කරලා data insert කරන එක විතරක්ම නෙවෙයි. ඒ වගේම data retrive කරන්න, data
+                update කරන්න වගේම delete කරන්නත් පුළුවන්.අපි මේක කෙටි කරලා CRUD කියන නමින් හදුන්වනවා.
+            </p>
+            <p>
                 <img class="post-img"
-                    src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1772089953/Ss49_bpqc7n.jpg"
-                    alt>
+                    src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1798288635/Ss61_cnighv.png" alt>
+            </p>
 
+            <p>
+                ඔයාලට පේනවා ඇති අද lesson එක පුරාවටම use උන එක key word එකක්. ඒ තමයි ALTER TABLE key word එක...
+                table
+                එකට අවශ්‍ය changes කරන්න ALTER key word එක use කරනවා.
+            </p>
+
+            <p>
+                හරි, Table එකක් හැදුවට පස්සේ කරන්න පුළුවන් changes ගොඩක් ගැන අද අපි කතා කලා. full system එකක්
+                develop
+                කරනකොට මේවා use වෙන විදිය ඔයාලට තේරුම් යාවි....🤗
+            </p>
+
+            <div class="summary-box">
+                <h3>📌 Summary</h3>
                 <p>
-                    Okay, now that you've created this table, you need to add a
-                    new column called city. How do we do that?
+                    අද අපි කතා කලේ,<br>
+                    Table columns වල data types change කරන විදිය,<br>
+                    Table name rename කරන විදිය & new columns add කරන විදිය
                 </p>
-
-                <p id="header1">
-                    (10.) ALTER TABLE &lt;table name&gt; ADD COLUMN &lt;column
-                    name&gt;
-                    &lt;data type&gt; &lt;No of characters&gt; ;
-                </p>
-
-                <p>
-                    Eg :- ALTER TABLE employee ADD COLUMN city VARCHAR(30);
-                </p>
-
-                <img class="post-img"
-                    src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1772090747/Ss50_v6vuqf.jpg"
-                    alt>
-
-                <p>
-                    If you are adding a new column, the query should include
-                    information such as which table the new column is being
-                    added to, what the column name is, what the data type is,
-                    and how many characters it has...
-                </p>
-
-                <p>
-                    What if I need to rename an existing column?
-                </p>
-
-                <p id="header1">
-                    (11.) ALTER TABLE &lt;table name&gt; RENAME COLUMN &lt;old
-                    column name&gt; TO &lt;new column name&gt;;
-                </p>
-
-                <p>
-                    Eg :- ALTER TABLE employee RENAME COLUMN city TO location;
-                </p>
-
-                <img class="post-img"
-                    src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1772091323/Ss51_hmkwk0.jpg"
-                    alt>
-
-                <p>
-                    When we write this query, we need to put both the name and
-                    the name that we want to rename from the current column name
-                    in the table...
-                </p>
-
-                <p>
-                    If I want to rename the newly added column called city to
-                    location, I first need to tell you what is the name of the
-                    table to be renamed, what is the current column name of the
-                    column to be renamed (old name = city), and what name should
-                    it be renamed to? (new name = location)
-                </p>
-
-                <p>
-                    Just like deleting a table or database, you can also delete
-                    columns in a table.
-                </p>
-
-                <p id="header1">
-                    (12.) ALTER TABLE &lt;table name&gt; DROP COLUMN &lt;column
-                    name&gt;;
-                </p>
-
-                <p>
-                    Eg :- ALTER TABLE employee DROP COLUMN location ;
-                </p>
-
-                <img class="post-img"
-                    src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1772092051/Ss52_j8urrx.jpg"
-                    alt>
-
-                <p>
-                    If we want to make any changes to a column, row, or data
-                    within a table, we must first know the name of the table.
-                    <br>
-                    What is the name of the relevant table and what is the
-                    column name
-                    It is in the query..
-                    (Renamed location after the newly added city)
-                </p>
-
-                <p>
-                    Okay, today we talked about a lot of changes that can be
-                    made to a table.🤗
-                </p>
-
-                <div class="summary-box">
-                    <h3>📌 Summary</h3>
-                    <p>
-                        Today we talked,<br>
-                        About data insertion methods,How to delete a table/database,<br>
-                        How to add & rename columns,<br>
-                        How to delete columns
-                    </p>
-                </div>
-
-                <div class="next-box">
-                    <h3>⏭️ Coming Up Next</h3>
-                    <p>
-                        From the next part,<br>
-                        Let's talk about how to change the data types of table columns,<br>
-                        rename the table name & Constraints.<br>
-                        <i>Read next > MySQL Part 6</i>
-                    </p>
-
-                    <hr>
-                </div>
-
-                <center><p><h3>Thanks for tuning in. Until next time, stay
-                            tech-savvy!</h3></p></center>
-
             </div>
 
-            <div class="comment-section">
+            <div class="next-box">
+                <h3>⏭️ Coming Up Next</h3>
+                <p>
+                    Next Part එකෙන්,<br>
+                    Constraints ගැන වගේම database වල අලුත්ම concepts ගැන අපි කතා කරමු.
+                    <i>Read next > MySQL Part 7</i>
+                </p>
 
-                <h3>💬 Comments</h3>
-                <input type="text" id="name" placeholder="Your Name">
-                <textarea id="comment"
-                    placeholder="Write your comment..."></textarea>
-                <button onclick="addComment()">Post Comment</button>
-                <div id="commentList"></div>
-
+                <hr>
             </div>
 
-        </main>
-        <script src="../js/postLang.js"></script>
-        <script src="../js/app.js"></script>
-    </body>
+            <center>
+                <p>
+                <h3>Thanks for tuning in. Until next time, stay
+                    tech-savvy!</h3>
+                </p>
+            </center>
+
+        </div>
+
+        <div class="post-content lang-en">
+            <h1 id="title"><u>MySQL Part 6</u></h1>
+
+            <p>
+                My purpose in writing this blog is to share how to create a
+                database using MySQL. So if you are interested in getting
+                into the programming side and want to learn about MySQL,
+                this article will be very important for you.
+            </p>
+
+            <div class="previous-box">
+                <h3>📚 From Previous Blog</h3>
+
+                <p>
+                    We discussed how to insert data, delete tables and databases,<br> add and rename columns
+                    and delete columns.<br>
+                    If you haven't read MySQL Part V yet, make sure to read it before moving on!
+                    <a href="mysql-part-5.html" class="prev-link">
+                        👉 Read MySQL Part V
+                    </a>
+                </p>
+
+                <p>
+                    Let's move on to today's lesson...<br />
+                    Let's learn how to change the data types of table columns<br>
+                    and rename tables in MySQL.
+                </p>
+            </div>
+
+
+            <p id="header1"><b>Change Data type of the table column</b></p>
+
+            <p>
+                You may remember that when creating a table, we assign a data type to each column. But did you know that
+                we can also change those data types even after the table has been created?
+            </p>
+
+            <p>
+                However, not every data type change is valid. Only these two types of changes are allowed.
+            </p>
+
+            <img class="post-img" src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1798272857/Ss53_pcjzty.png"
+                alt>
+
+            <p>
+                This means if a column was originally defined as INT, we can change its data type to something like
+                FLOAT.
+
+                When changing the data type of a column that stores numeric values, the new data type must also be a
+                numeric data type.<br>
+                When changing the data type of a column that stores string values, you can only change it to another
+                string data type.
+            </p>
+
+            <p>
+                Let's understand this with an example...<br>
+                Let's say we create a table with a column named Name and assign it the VARCHAR data type.
+
+                If we later want to change its data type, we cannot change it to INT. However, we can change it to
+                another string data type, such as TEXT or CHAR.
+            </p>
+
+            <p>
+                To make this change, we use the ALTER TABLE command.<br>
+
+                The syntax is as follows...
+
+            <p id="header1">
+                ALTER TABLE &lt;table name&gt; MODIFY COLUMN &lt;column name&gt; &lt;new data type&gt; &lt;(number of
+                characters)&gt;;
+            </p>
+            <p>
+                Eg :- ALTER TABLE Employee MODIFY COLUMN name CHAR(30);
+            </p>
+            </p>
+
+            <p>
+                The VARCHAR data type of the name column is changed to CHAR.
+
+                The query above specifies the name of the table being modified, the column we want to modify, the new
+                data type, and the number of characters allowed.
+            </p>
+
+            <img class="post-img" src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1798284353/Ss54_kggaqy.png"
+                alt><br> The current data type of the name column is VARCHAR. Now, I'm going to change it to CHAR.
+
+            <p>
+                <img class="post-img"
+                    src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1798284516/Ss55_bcgfgt.png" alt><br> As you
+                can see, the data type of the name column has been successfully changed.
+
+                So, we can modify a column's data type even after creating a table. Just remember the data type
+                conversion rules we discussed! 😜
+            </p>
+
+            <p id="header1"><b>Rename Table Name</b></p>
+
+            <p>
+                Just like we can rename a column, we can also rename an entire table.
+            </p>
+
+            <p>
+                To rename a table, we use the ALTER TABLE command.<br>
+
+                The syntax is as follows...
+
+            <p id="header1">
+                ALTER TABLE &lt;old table name&gt; RENAME TO &lt;new table name&gt;;
+            </p>
+            <p>
+                Eg :- ALTER TABLE Employee RENAME Employee_info;
+            </p>
+
+            <p>
+                The table named employee is renamed to employee_info.
+
+                The query specifies the old table name and the new name we want to assign to it.
+            </p>
+
+            <p>
+                <img class="post-img"
+                    src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1798285120/Ss56_hgaprk.png" alt><br>
+                After executing this query, we get a feedback message like this. Now, let's check whether the table has
+                actually been renamed successfully.<br>
+                Which query should we use to check whether the table has been renamed successfully?🤔
+                We can simply check which tables are available in the database, right?<br>
+                Remember, we learned the command for this in our previous lesson, right?<b>SHOW TABLES;</b>After
+                executing the query, we can verify whether the changes have been applied successfully.
+
+            </p>
+
+            <img class="post-img" src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1798285619/Ss57_mgb0nv.png"
+                alt><br> As you can see, the employee table has been successfully renamed to employee_info.😎
+
+            <p id="header1"><b>Add new Column</b></p>
+
+            <p>
+                Earlier, we learned how to add a new column to a table. By default, when we add a column this way, it is
+                placed at the end of the table.
+                But what if we want to add a new column at a specific position in the table?😶 <br>
+                Let's see how we can do that!
+            </p>
+
+            <p>
+                <b>If you want to add the new column at the very beginning of the table,</b>
+            </p>
+
+            <p>
+                ALTER TABLE &lt;table name&gt; ADD COLUMN &lt;column name&gt; &lt;data type&gt; &lt;(number of
+                characters)&gt; <b>FIRST</b>;
+            </p>
+            <p>
+                Eg :- ALTER TABLE Employee_info ADD COLUMN city INT(30) FIRST;
+            </p>
+
+            <p>
+                I think you can now understand what this query does just by looking at it, because it uses simple
+                English words throughout.<br>
+                This query tells MySQL to add a new column named city to the employee_info table, with the data type
+                VARCHAR(30), and place it as the first column in the table.
+
+                To do this, we use the FIRST keyword.
+            </p>
+            <p>
+                <img class="post-img"
+                    src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1798286818/Ss58_zo8uph.png" alt><br>Now,
+                let's see what the output looks like. To do that, we can use "DESCRIBE employee_info;" or its short
+                form, "DESC employee_info;".
+            </p>
+
+            <p>
+                <img class="post-img"
+                    src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1798287039/Ss59_odfn29.png" alt><br> As you
+                can see, the city column has been successfully added as the first column in the employee_info
+                table.😎
+
+
+            <p>
+                <b>If you want to add a column at a specific position in the table, rather than at the beginning or the
+                    end,</b>
+            </p>
+
+            <p>
+                ALTER TABLE &lt;table name&gt; ADD COLUMN &lt;column name&gt; &lt;data type&gt; &lt;(number of
+                characters)&gt; <b>BEFORE</b> &lt;existing column name&gt;;
+            </p>
+
+            <p>
+                ALTER TABLE &lt;table name&gt; ADD COLUMN &lt;column name&gt; &lt;data type&gt; &lt;
+                (number of characters)&gt; <b>AFTER</b> &lt;existing column name&gt;;
+
+            </p>
+            <p>
+                Eg :- ALTER TABLE Employee_info ADD COLUMN email DECIMAL(10,2) BEFORE salary;
+                Eg :- ALTER TABLE Employee_info ADD COLUMN country DECIMAL(10,2) AFTER name;
+            </p>
+            As you can see, this query uses two keywords: BEFORE and AFTER.
+
+            These keywords allow us to specify where we want to add the new column by referring to an existing column in
+            the table. We can place the new column either before or after the column we choose.<br>
+            Let me explain one of these two examples.
+
+            The employee_info table currently has four columns: city, emp_id, name, and emp_salary.
+
+            In this example, a new column named "country" is added immediately after the "name" column.
+            <p>
+                <img class="post-img"
+                    src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1798287881/Ss60_wbwq6v.png" alt><br>
+                As you can see, the country column has been successfully added right after the name column.
+            </p>
+
+            <p>
+                Looking at all the commands we've learned so far, you can see that working with a database is not just
+                about creating a database and inserting data.
+
+                We can also retrieve, update, and delete data. These four basic operations are commonly known as
+                <b>CRUD</b>.
+            </p>
+            <p>
+                <img class="post-img"
+                    src="https://res.cloudinary.com/dy07nxsrf/image/upload/v1798288635/Ss61_cnighv.png" alt>
+            </p>
+
+            <p>
+                You may have noticed that one keyword was used throughout today's lesson: ALTER TABLE.
+
+                We use the "ALTER" keyword to make changes to an existing table.
+            </p>
+
+            <p>
+                Alright! Today, we learned about the different changes we can make to a table even after creating it.
+
+                As you work on developing a complete system, you'll gradually understand how and where to use these
+                commands in real-world projects.🤗
+            </p>
+
+            <div class="summary-box">
+                <h3>📌 Summary</h3>
+                <p>
+                    Today, we covered how to:<br>
+                    Change the data types of table columns,<br>
+                    Rename tables & Add new columns to a table
+                </p>
+            </div>
+
+            <div class="next-box">
+                <h3>⏭️ Coming Up Next</h3>
+                <p>
+                    In the next part<br>
+                    we'll explore Constraints and some new concepts in databases.
+                    <i>Read next > MySQL Part 7</i>
+                </p>
+
+                <hr>
+            </div>
+
+            <center>
+                <p>
+                <h3>Thanks for tuning in. Until next time, stay
+                    tech-savvy!</h3>
+                </p>
+            </center>
+
+        </div>
+
+
+
+        <div class="comment-section">
+
+            <h3>💬 Comments</h3>
+            <input type="text" id="name" placeholder="Your Name">
+            <textarea id="comment" placeholder="Write your comment..."></textarea>
+            <button onclick="addComment()">Post Comment</button>
+            <div id="commentList"></div>
+
+        </div>
+
+    </main>
+    <script src="../js/postLang.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+
 </html>

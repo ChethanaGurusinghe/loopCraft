@@ -310,6 +310,12 @@ button {
     line-height: 1.95;
 }
 
+.post-content p strong,
+.post-content p b {
+    font-weight: 900 !important;
+    color: var(--text);
+}
+
 #title {
     font-size: 30px;
     color: #b45609;
